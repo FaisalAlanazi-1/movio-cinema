@@ -135,8 +135,10 @@
     { t: "Pick a film", d: "The Now Showing row. One click on a poster starts the booking.", a: "home", run: () => into("#rail-a", "center"), pulse: "#rail-a" },
     { t: "Date & showtime", d: "Branch already selected. Choose the day and the time.", a: "booking / showtime", run: () => { click('#rail-a .poster[data-id="hunger-games"]'); click("[data-action=date]", 1); click("[data-action=time]", 1); top(); }, pulse: ".times" },
     { t: "Choose seats", d: "Seat map with reserved seats. Two seats picked.", a: "booking / seats", run: () => { click("[data-action=next]"); click("[data-action=seat]:not([disabled])", 19); click("[data-action=seat]:not([disabled])", 20); top(); }, pulse: ".seat-map" },
-    { t: "Food & Drinks (optional)", d: "Menu for this branch. Open a combo and choose the drink.", a: "booking / food", run: () => { click("[data-action=next]"); top(); click("[data-action=product]", 0); }, pulse: "dialog" },
-    { t: "Build the order", d: "Added to the cart; add salted popcorn too. The total updates live.", a: "booking / food", run: () => { click("[data-action=add-cart]"); click('[data-action=category][data-id="popcorn"]'); click("[data-action=product]", 0); click("[data-action=add-cart]"); top(); }, pulse: ".cart-panel" },
+    { t: "Food & Drinks (optional)", d: "Continue to the food step: this branch's menu by category, with Skip food.", a: "booking / food", run: () => { click("[data-action=next]"); top(); }, pulse: ".menu-browser" },
+    { t: "Open a combo", d: "Tap a product: choose the drink and quantity, then see the price.", a: "booking / food", run: () => { click("[data-action=product]", 0); }, pulse: "dialog" },
+    { t: "Add to cart", d: "The combo lands in the cart and the total updates.", a: "booking / food", run: () => { click("[data-action=add-cart]"); top(); }, pulse: ".cart-panel" },
+    { t: "Add popcorn too", d: "Switch to the Popcorn tab and add salted popcorn.", a: "booking / food", run: () => { click('[data-action=category][data-id="popcorn"]'); click("[data-action=product]", 0); click("[data-action=add-cart]"); top(); }, pulse: ".cart-panel" },
     { t: "Review — one checkout", d: "Tickets and food on one page, each with Edit.", a: "booking / review & pay", run: () => { click("[data-action=next]"); top(); }, pulse: ".booking-content" },
     { t: "Same booking, in Arabic", d: "Switch language mid-booking: nothing is lost (RTL).", a: "booking / review & pay", run: () => { click("[data-action=language]"); top(); }, pulse: ".booking-summary" },
     { t: "Pay (simulated)", d: "Back to English and pay. No money is charged in the prototype.", a: "booking / ticket", run: () => { click("[data-action=language]"); click("[data-action=next]"); top(); }, pulse: ".digital-ticket" },
@@ -199,10 +201,23 @@
   // start the demo quietly when it first comes into view
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { if (scn < 0) runTo(0); o.disconnect(); } }, { threshold: 0.1 }).observe(document.getElementById("demo"));
 
-  // desktop / phone preview
+  // desktop / phone preview: render the site at a real screen size and scale it to fit
   const vp = document.getElementById("viewport");
+  let mode = "desktop";
+  const SIZES = { desktop: [1440, 900], phone: [390, 844] };
+  const fit = () => {
+    const [w, h] = SIZES[mode];
+    const avail = vp.parentElement.clientWidth;
+    const maxH = Math.max(320, innerHeight - 190);
+    let scale = mode === "desktop" ? Math.min(avail / w, maxH / h) : Math.min(maxH / h, 1, (avail - 40) / w);
+    frame.style.width = w + "px"; frame.style.height = h + "px";
+    frame.style.transform = `scale(${scale})`;
+    vp.style.height = Math.round(h * scale + (mode === "phone" ? 24 : 0)) + "px";
+    vp.style.setProperty("--fw", Math.round(w * scale) + "px");
+  };
   document.querySelectorAll(".device button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".device button").forEach((x) => x.classList.toggle("on", x === b));
-    vp.classList.toggle("phone", b.dataset.w === "phone");
+    mode = b.dataset.w; vp.classList.toggle("phone", mode === "phone"); fit();
   }));
+  addEventListener("resize", fit); fit();
 })();

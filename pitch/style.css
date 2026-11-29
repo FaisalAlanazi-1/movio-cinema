@@ -178,3 +178,10 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;border
 .scenario li.on button{background:linear-gradient(160deg,#f5b3011f,var(--panel));border-color:var(--accent);opacity:1}
 .scenario li.on b{background:var(--accent);color:#111}
 .scenario li.on small{display:block}
+
+/* scaled real-size screen inside the browser frame */
+.viewport{position:relative;display:block;overflow:hidden;height:auto}
+.viewport iframe{position:absolute;top:0;left:0;transform-origin:0 0;border:0;border-radius:0;box-shadow:none;transition:none}
+.viewport.phone{background:#0e0e10}
+.viewport.phone iframe{left:50%;top:12px;margin-left:calc(var(--fw) / -2);border-radius:36px;box-shadow:0 0 0 12px #222}
+.demo-grid{grid-template-columns:300px 1fr}
