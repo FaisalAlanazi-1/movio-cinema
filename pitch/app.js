@@ -153,6 +153,14 @@
     try {
       $$(".demo-pulse").forEach((e) => e.classList.remove("demo-pulse"));
       const el = $(sel); if (!el) return;
+      // bring the highlighted part fully into the screen so nobody has to scroll
+      if (el.tagName !== "DIALOG") {
+        const r = el.getBoundingClientRect(), vh = W().innerHeight, bar = $(".actionbar") ? 96 : 0;
+        if (r.top < 90 || r.bottom > vh - bar) {
+          const y = W().scrollY + r.top - (r.height > vh - bar - 120 ? 100 : (vh - bar - r.height) / 2);
+          W().scrollTo({ top: Math.max(0, y), behavior: reduced ? "instant" : "smooth" });
+        }
+      }
       void el.offsetWidth; el.classList.add("demo-pulse");
     } catch {}
   };
@@ -204,7 +212,7 @@
   // desktop / phone preview: render the site at a real screen size and scale it to fit
   const vp = document.getElementById("viewport");
   let mode = "desktop";
-  const SIZES = { desktop: [1440, 900], phone: [390, 844] };
+  const SIZES = { desktop: [1440, 960], phone: [390, 844] };
   const fit = () => {
     const [w, h] = SIZES[mode];
     const avail = vp.parentElement.clientWidth;
