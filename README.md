@@ -180,6 +180,7 @@ Then open <http://localhost:8080/pitch/> (presentation) or <http://localhost:808
 | Faris Aljandal |
 | Abdullah Alaseri |
 | Abdullah Khalid Binmeshal |
+| Mohammed Khaled Al-Kaltham |
 
 **Instructor:** Prof. Saleh Alzahrani · **Course:** IS 1290 Business Communication
 
