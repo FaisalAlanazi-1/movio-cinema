@@ -130,7 +130,7 @@ The full business report follows the course template and the brief's format:
 
 - **Format:** Times New Roman 12 pt; headings at 16 / 14 / 12 pt; justified text; 1.5 line spacing.
 - **References:** at least 4,000 words and 10 sources in IEEE style.
-- **Front matter and appendix:** executive summary, table of contents, list of illustrations (4 figures, 5 tables), and a prototype test record appendix.
+- **Front matter and appendix:** executive summary, table of contents and list of illustrations (4 figures, 4 tables).
 
 | File | Format |
 |---|---|
