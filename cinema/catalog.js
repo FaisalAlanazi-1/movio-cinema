@@ -1,0 +1,140 @@
+export const movies = [
+  {
+    "id": "hunger-games",
+    "name": "The Hunger Games: Sunrise on the Reaping",
+    "genre": "أكشن · مغامرة",
+    "year": 2026,
+    "duration": null,
+    "studio": "Lionsgate",
+    "image": "hunger-games.jpg",
+    "banner": "hunger-alt.jpg",
+    "source": "https://hungergames.movie/",
+    "descEn": "A return to Panem before the original series, following Haymitch in the 50th Hunger Games.",
+    "desc": "عودة إلى بانيم قبل أحداث السلسلة الأصلية، مع هايميتش في الدورة الخمسين من ألعاب الجوع.",
+    "genreAr": "أكشن · مغامرة",
+    "genreEn": "Action · Adventure"
+  },
+  {
+    "id": "cat-hat",
+    "name": "The Cat in the Hat",
+    "genre": "رسوم متحركة · كوميديا",
+    "year": 2026,
+    "duration": null,
+    "studio": "Warner Bros. Pictures",
+    "director": "Erica Rivinoja & Alessandro Carloni",
+    "image": "cat-hat.jpg",
+    "logo": "cat-title.png",
+    "source": "https://www.catinthehatfilm.com/",
+    "desc": "مغامرة مليئة بالخيال والفوضى مع القط صاحب القبعة، في مهمة لإعادة البهجة إلى شقيقين انتقلا إلى مدينة جديدة.",
+    "genreAr": "رسوم متحركة · كوميديا",
+    "genreEn": "Animation · Adventure"
+  },
+  {
+    "id": "paw-dino",
+    "name": "PAW Patrol: The Dino Movie",
+    "genre": "رسوم متحركة · مغامرة",
+    "year": 2026,
+    "duration": null,
+    "studio": "Paramount Pictures / Spin Master Entertainment",
+    "image": "paw-dino.jpg",
+    "source": "https://www.pawpatrol.movie/",
+    "desc": "تهبط فرقة الإنقاذ على جزيرة غامضة مليئة بالديناصورات، وتتعاون مع ريكس لإيقاف خطر بركان هائل.",
+    "genreAr": "رسوم متحركة · مغامرة",
+    "genreEn": "Animation · Adventure"
+  },
+  {
+    "id": "spongebob",
+    "name": "The SpongeBob Movie: Search for SquarePants",
+    "genre": "رسوم متحركة · كوميديا",
+    "year": 2025,
+    "duration": 88,
+    "studio": "Paramount Pictures / Nickelodeon Movies",
+    "director": "Derek Drymon",
+    "image": "spongebob.jpg",
+    "source": "https://www.paramount.com/movies/the-spongebob-movie-search-for-squarepants",
+    "desc": "ينطلق سبونج بوب مع أصدقائه في مغامرة بحرية لإثبات شجاعته، متتبعًا قرصانًا غامضًا إلى أعماق لم يصل إليها من قبل.",
+    "genreAr": "رسوم متحركة · كوميديا",
+    "genreEn": "Animation · Adventure"
+  },
+  {
+    "id": "hexed",
+    "name": "Hexed",
+    "genreEn": "Adventure · Animation · Fantasy",
+    "genreAr": "مغامرة · رسوم متحركة · خيال",
+    "year": 2026,
+    "duration": 103,
+    "image": "hexed.webp",
+    "source": "https://www.muvicinemas.com/en/movies/hexed"
+  },
+  {
+    "id": "dune-part-three",
+    "status": "soon",
+    "name": "Dune: Part Three",
+    "genreEn": "Adventure · Fantasy · SciFi",
+    "genreAr": "مغامرة · خيال · خيال علمي",
+    "year": 2026,
+    "duration": 150,
+    "image": "dune-part-three.webp",
+    "source": "https://www.muvicinemas.com/en/movies/dune-part-three"
+  },
+  {
+    "id": "i-play-rocky",
+    "name": "I Play Rocky",
+    "genreEn": "Drama · Biography",
+    "genreAr": "دراما · سيرة ذاتية",
+    "year": 2026,
+    "duration": 128,
+    "image": "i-play-rocky.png",
+    "source": "https://www.muvicinemas.com/en/movies/i-play-rocky"
+  },
+  {
+    "id": "you-can-see-everything",
+    "name": "You Can See Everything",
+    "genreEn": "Biography · Documentary",
+    "genreAr": "سيرة ذاتية · وثائقي",
+    "year": 2026,
+    "duration": 174,
+    "image": "you-can-see-everything.webp",
+    "source": "https://www.muvicinemas.com/en/movies/you-can-see-everything"
+  },
+  {
+    "id": "hadoota-egyptian-",
+    "name": "Hadoota",
+    "genreEn": "Drama · Comedy",
+    "genreAr": "دراما · كوميديا",
+    "year": 2026,
+    "duration": 120,
+    "image": "hadoota-egyptian-.webp",
+    "source": "https://www.muvicinemas.com/en/movies/hadoota-egyptian-"
+  },
+  {
+    "id": "the-super-mario-galaxy-movie",
+    "name": "The Super Mario Galaxy Movie",
+    "genreEn": "Adventure · Animation",
+    "genreAr": "مغامرة · رسوم متحركة",
+    "year": 2026,
+    "duration": 98,
+    "image": "the-super-mario-galaxy-movie.jpg",
+    "source": "https://www.muvicinemas.com/en/movies/the-super-mario-galaxy-movie"
+  },
+  {
+    "id": "elio",
+    "name": "Elio",
+    "year": 2025,
+    "duration": 99,
+    "genreEn": "Animation · Adventure",
+    "genreAr": "رسوم متحركة · مغامرة",
+    "image": "elio.jpg",
+    "source": "https://movies.disney.com/elio"
+  },
+  {
+    "id": "zootopia-2",
+    "name": "Zootopia 2",
+    "year": 2025,
+    "duration": 108,
+    "genreEn": "Animation · Adventure",
+    "genreAr": "رسوم متحركة · مغامرة",
+    "image": "zootopia-2.jpg",
+    "source": "https://movies.disney.com/zootopia-2"
+  }
+];

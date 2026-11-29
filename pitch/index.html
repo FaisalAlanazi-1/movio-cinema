@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVIO | Food pre-ordering for muvi Cinemas — Presentation</title>
+<meta name="description" content="Business Communication (IS 1290) presentation: integrating food and drink pre-ordering into the muvi Cinemas booking journey, with the MOVIO prototype.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/svg+xml" href="../cinema/assets/movio-icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="MOVIO — back to start"><img src="../cinema/assets/movio-icon.svg" alt=""><span>MOVIO</span><em>× muvi proposal</em></a>
+  <nav aria-label="Sections">
+    <a href="#top">Problem</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#gap">Gap</a>
+    <a href="#solution">Solution</a>
+    <a href="#demo">Live demo</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#risks">Risks</a>
+    <a href="#plan">Recommendations</a>
+  </nav>
+  <span class="counter" aria-live="polite"><b id="secNum">01</b>/09</span>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main>
+<!-- 01 PROBLEM -->
+<section id="top" class="hero" data-n="01">
+  <div class="hero-copy reveal">
+    <p class="kicker">Business Communication · IS 1290 · First Semester 2026</p>
+    <h1>muvi sells the ticket online.<br><span>The popcorn still means a queue.</span></h1>
+    <ul class="pains">
+      <li><i>🎟️</i><div><b>Seats are booked days ahead</b><span>Films, showtimes and seats are all in the muvi app.</span></div></li>
+      <li><i>🍿</i><div><b>Food is bought on arrival</b><span>In the booking flow we tested, there was no way to pre-order snacks.</span></div></li>
+      <li><i>⏱️</i><div><b>The queue lands in the worst minutes</b><span>Everyone orders just before the film starts.</span></div></li>
+    </ul>
+    <p class="team">Faris Aljandal · Abdullah Alaseri · Abdullah Khalid Binmeshal — Instructor: Prof. Saleh Alzahrani</p>
+    <a class="scroll" href="#evidence">Scroll ↓</a>
+  </div>
+  <div class="hero-art reveal" aria-hidden="true">
+    <img src="../cinema/assets/opt/hunger-alt.webp" alt="">
+  </div>
+</section>
+
+<!-- 02 EVIDENCE -->
+<section id="evidence" data-n="02">
+  <div class="wrap">
+    <p class="kicker reveal">Problem evidence · how we studied it</p>
+    <h2 class="reveal">What we found, and where it came from</h2>
+    <div class="stats">
+      <article class="stat reveal"><b>40+ min</b><p>One customer’s wait for a snack order at muvi, missing “a significant part of the film”.</p><small>App Store review “Experienced Significant Delays”, 26 Apr 2024 [2]</small></article>
+      <article class="stat reveal"><b>0</b><p>Mentions of food ordering in the muvi app’s official description. It focuses on skipping <em>ticket</em> queues.</p><small>muvi Cinemas, App Store (SA), accessed 29 Nov 2026 [1]</small></article>
+      <article class="stat reveal"><b>2</b><p>Competitors in Saudi Arabia that already offer food ordering before arrival: VOX (in-app pre-order) and Reel (online by branch).</p><small>VOX Cinemas App listing [4] · Reel Cinemas KSA [5]</small></article>
+    </div>
+    <div class="method reveal">
+      <h3>Method</h3>
+      <div class="chips"><span>Walked through muvi’s booking flow</span><span>App Store listing & reviews</span><span>Competitor pages (VOX, Reel)</span><span>muvi’s public menu</span><span>Hospitality research (Cornell, IJSIM)</span><span>Built & browser-tested a prototype</span></div>
+      <p class="note">Honest limits: one published review is evidence of the risk, not of its frequency. We did not have muvi’s queue or sales data, and we did not check every branch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 GAP -->
+<section id="gap" data-n="03">
+  <div class="wrap">
+    <p class="kicker reveal">Gap analysis</p>
+    <h2 class="reveal">The journey breaks exactly where time is shortest</h2>
+    <div class="lanes">
+      <div class="lane now reveal">
+        <h3>Today</h3>
+        <ol><li>Book film & seats in the app</li><li class="pain">Arrive minutes before the film</li><li class="pain">Queue, read the menu, decide</li><li class="pain">Pay again at the counter</li><li class="pain">Wait for preparation</li><li>Enter the hall — maybe late</li></ol>
+      </div>
+      <div class="lane next reveal">
+        <h3>With pre-ordering</h3>
+        <ol><li>Book film & seats</li><li class="good">Add food in the same booking (or skip)</li><li class="good">Pay once for tickets + food</li><li class="good">Staff see the order tied to the showtime</li><li class="good">Show the pickup code at an express counter</li><li>Enter the hall on time</li></ol>
+      </div>
+    </div>
+    <table class="gaptable reveal">
+      <thead><tr><th>Area</th><th>Current</th><th>Desired</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Ordering</td><td>At the cinema only</td><td>Before arrival</td><td>No pre-order option</td></tr>
+        <tr><td>Payment</td><td>Separate, on site</td><td>One checkout</td><td>No combined payment</td></tr>
+        <tr><td>Preparation</td><td>Starts at the counter</td><td>Planned by showtime</td><td>No advance visibility</td></tr>
+        <tr><td>Information</td><td>No status</td><td>Preparing / Ready + code</td><td>No order tracking</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 SOLUTION -->
+<section id="solution" data-n="04">
+  <div class="wrap">
+    <p class="kicker reveal">Proposed IT solution</p>
+    <h2 class="reveal">Order. Pay. Pick up.</h2>
+    <p class="lead reveal">Food becomes an optional step inside the ticket booking. The booking tells the system which branch prepares the order and when the film starts.</p>
+    <ol class="journey" id="journey">
+      <li><b>1</b><span>Movie</span></li>
+      <li><b>2</b><span>Cinema & showtime</span></li>
+      <li><b>3</b><span>Seats</span></li>
+      <li class="hl"><b>4</b><span>Food & Drinks<small>optional</small></span></li>
+      <li><b>5</b><span>Review & pay<small>one checkout</small></span></li>
+      <li class="hl"><b>6</b><span>Ticket + pickup code</span></li>
+    </ol>
+    <div class="roles">
+      <article class="reveal"><h3>Customer</h3><p>Chooses items, options and quantities; sees one running total; can skip or edit; gets a ticket QR and a pickup QR with status.</p></article>
+      <article class="reveal"><h3>Employee <em>proposed</em></h3><p>Sees paid orders for the branch with film start times; marks Preparing → Ready → Collected; verifies the pickup code.</p></article>
+      <article class="reveal"><h3>Manager <em>proposed</em></h3><p>Uses order records to see best sellers and peak demand per branch, then plans stock and pickup-counter staff.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DEMO -->
+<section id="demo" data-n="05">
+  <div class="demo-grid">
+    <aside class="demo-steps">
+      <p class="kicker">Live prototype · MOVIO</p>
+      <h2>Walk through it with us</h2>
+      <p class="lead">This is the real prototype, running live. Click inside it, or jump to a chapter.</p>
+      <ol class="chapters" id="chapters">
+        <li><button data-go="#home" class="on"><b>01</b><span>Home & film discovery<small>Hero, Now Showing, cinema picker</small></span></button></li>
+        <li><button data-go="#cinemas"><b>02</b><span>Choose a cinema<small>Branch prices and pickup counter</small></span></button></li>
+        <li><button data-go="#food"><b>03</b><span>Food & Drinks menu<small>31 items · 7 categories · options</small></span></button></li>
+        <li><button data-go="#orders"><b>04</b><span>My bookings<small>Tickets, pickup codes, status</small></span></button></li>
+      </ol>
+      <p class="hint">Try a full booking: pick a film → cinema → seats → add food → pay (simulated) → see your ticket and pickup code.</p>
+      <div class="demo-actions">
+        <button class="btn ghost" id="reset">Reset demo</button>
+        <a class="btn" href="../cinema/" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+    </aside>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span id="addr">movio-cinema / home</span>
+        <div class="device" role="group" aria-label="Preview size"><button data-w="desktop" class="on">Desktop</button><button data-w="phone">Phone</button></div>
+      </div>
+      <div class="viewport" id="viewport"><iframe id="site" title="MOVIO prototype — live" loading="lazy"></iframe></div>
+    </div>
+  </div>
+  <div class="wrap shots">
+    <figure class="reveal"><img src="img/fig-food.jpg" alt="Food & Drinks step with cart and running total" loading="lazy"><figcaption>Food step: cart, options and one total</figcaption></figure>
+    <figure class="reveal"><img src="img/fig-ticket.jpg" alt="Confirmation with ticket and food pickup code" loading="lazy"><figcaption>Ticket + separate pickup code and status</figcaption></figure>
+    <figure class="reveal"><img src="img/my-bookings-desktop-en.jpg" alt="My bookings history" loading="lazy"><figcaption>My bookings: history on the device</figcaption></figure>
+  </div>
+  <div class="wrap scope reveal">
+    <div><h3>Demonstrated</h3><ul><li>12 real films, Arabic RTL + English LTR, dark & light</li><li>Seats, food options, skip, back/edit without losing choices</li><li>Ticket and pickup QR codes, Preparing → Ready</li><li>Food-first ordering and booking history</li></ul></div>
+    <div><h3>Simulated / not built</h3><ul><li>Payment (no money charged), showtimes, seat availability</li><li>Menu prices from muvi’s delivery listing [6]</li><li>Kitchen status (manual button), staff dashboard, reports</li><li>No customer accounts: history is per device</li></ul></div>
+  </div>
+</section>
+
+<!-- 06 BENEFITS -->
+<section id="benefits" data-n="06">
+  <div class="wrap">
+    <p class="kicker reveal">Expected benefits · not yet measured</p>
+    <h2 class="reveal">Who gains, and why we expect it</h2>
+    <div class="cards3">
+      <article class="reveal"><span class="ico">🧑‍🤝‍🧑</span><h3>Customers</h3><p>Go straight to pickup instead of the ordering queue; decide at home with the family; fewer late entries.</p><small>Perceived and actual waits both drive satisfaction [9]</small></article>
+      <article class="reveal"><span class="ico">👩‍🍳</span><h3>Staff</h3><p>See orders before the rush and prepare by showtime; the pickup code means the right items to the right person.</p><small>Online ordering linked to labour savings and accuracy [7], [10]</small></article>
+      <article class="reveal"><span class="ico">📊</span><h3>Business</h3><p>Fewer abandoned food purchases; data on best sellers and peaks; parity with competitors’ digital service.</p><small>Guests adopt tech that adds convenience or control [8]</small></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 RISKS -->
+<section id="risks" data-n="07">
+  <div class="wrap">
+    <p class="kicker reveal">Risks, limitations & controls</p>
+    <h2 class="reveal">What could go wrong, and how to control it</h2>
+    <div class="risks">
+      <article class="reveal"><header><b>Food quality</b><span class="lv hi">High · High</span></header><p>Food goes cold if guests arrive late.</p><p class="ctl">→ Start preparation 15 min before the showtime, or on “I’m here” check-in.</p></article>
+      <article class="reveal"><header><b>Peak overload</b><span class="lv md">Medium · High</span></header><p>Orders surge when screenings overlap.</p><p class="ctl">→ Limit pre-orders per 15-minute slot and show an estimated pickup time.</p></article>
+      <article class="reveal"><header><b>Stock sync</b><span class="lv md">Medium · Medium</span></header><p>Sold-out items still appear in the app.</p><p class="ctl">→ Staff mark items “Sold out” instantly from the branch dashboard.</p></article>
+      <article class="reveal"><header><b>Pickup confusion</b><span class="lv md">Medium · Medium</span></header><p>Guests queue at the wrong counter.</p><p class="ctl">→ A clearly signed express pickup lane and in-app instructions.</p></article>
+      <article class="reveal"><header><b>Unclaimed orders</b><span class="lv lo">Low · Medium</span></header><p>Paid orders are never collected.</p><p class="ctl">→ Pay at checkout, clear refund policy, pickup reminders.</p></article>
+    </div>
+    <p class="note reveal">Likelihood · impact are the team’s qualitative judgements. Limits: no live integration with muvi’s POS or inventory; branch capacity varies; some guests will still prefer the counter.</p>
+  </div>
+</section>
+
+<!-- 08 RECOMMENDATIONS -->
+<section id="plan" data-n="08">
+  <div class="wrap">
+    <p class="kicker reveal">Findings → recommendations</p>
+    <h2 class="reveal">The problem is an incomplete journey, not missing technology</h2>
+    <p class="lead reveal">muvi already sells tickets digitally. Moving food into that same booking closes the gap. We recommend proving it with a measured pilot before a full rollout.</p>
+    <ol class="roadmap">
+      <li class="reveal"><b>01</b><h3>Build the module</h3><p>Optional Food & Drinks step, one checkout and a pickup code in the muvi app, using MOVIO as the reference design.</p></li>
+      <li class="reveal"><b>02</b><h3>Run a measured pilot</h3><p>Two or three busy branches (e.g. Riyadh, Jeddah) on weekend peaks. Measure waiting time, accuracy, freshness and adoption.</p></li>
+      <li class="reveal"><b>03</b><h3>Express pickup counters</h3><p>Separate from the cashier queue, with clear signs and code checks.</p></li>
+      <li class="reveal"><b>04</b><h3>Showtime-based triggers</h3><p>Alert staff 10–15 minutes before the linked showtime or on check-in.</p></li>
+      <li class="reveal"><b>05</b><h3>Train & monitor</h3><p>Staff update status and stock live; use order data to plan peaks.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 09 Q&A + REFERENCES -->
+<section id="qa" data-n="09" class="qa">
+  <div class="wrap">
+    <h2 class="reveal">Thank you. <span>Questions?</span></h2>
+    <div class="links reveal">
+      <a class="btn" href="../cinema/" target="_blank" rel="noopener">Open the MOVIO prototype ↗</a>
+    </div>
+    <details class="refs reveal">
+      <summary>References (IEEE)</summary>
+      <ol>
+        <li>Next Generation Co. Ltd., “muvi Cinemas,” App Store (Saudi Arabia). apps.apple.com/sa/app/muvi-cinemas/id1482746718 (accessed Nov. 29, 2026).</li>
+        <li>Sultaninho1, “Experienced Significant Delays,” customer review of muvi Cinemas, App Store (Saudi Arabia), Apr. 26, 2024.</li>
+        <li>muvi Cinemas, “muvi Cinemas – Home.” muvicinemas.com/ar (accessed Nov. 29, 2026).</li>
+        <li>Majid Al Futtaim Cinemas LLC, “VOX Cinemas App,” App Store (Saudi Arabia). apps.apple.com/sa/app/vox-cinemas-app/id669495038 (accessed Nov. 29, 2026).</li>
+        <li>Reel Cinemas, “Order food online.” reelcinemas.com/ar-sa/food/orderonline/ (accessed Nov. 29, 2026).</li>
+        <li>Ninja, “muvi Cinemas (U Walk) menu.” ananinja.com/sa/en/restaurants/muvi-cinemas-29992 (accessed Nov. 29, 2026).</li>
+        <li>S. E. Kimes, “The current state of online food ordering in the U.S. restaurant industry,” Cornell Hospitality Report, Sep. 2011. hdl.handle.net/1813/71075</li>
+        <li>M. Dixon, S. E. Kimes, and R. Verma, “Customer preferences for restaurant technology innovations,” Cornell Hospitality Report, vol. 9, no. 7, Apr. 2009. hdl.handle.net/1813/71042</li>
+        <li>M. M. Davis and J. Heineke, “How disconfirmation, perception and actual waiting times impact customer satisfaction,” Int. J. Service Industry Management, 1998, doi: 10.1108/09564239810199950.</li>
+        <li>Cornell Chronicle, “Study: Nearly one-quarter of takeout restaurants surveyed offer online ordering,” Oct. 2011. news.cornell.edu/node/270973</li>
+      </ol>
+    </details>
+    <p class="disclaimer">MOVIO is an original university prototype. It is not affiliated with muvi Cinemas; payment, showtimes and order status are simulated.</p>
+  </div>
+</section>
+</main>
+
+<div class="keys" aria-hidden="true">← → or Page Up / Down to move between sections</div>
+<script src="app.js" defer></script>
+</body>
+</html>

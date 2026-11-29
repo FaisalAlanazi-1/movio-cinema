@@ -1,0 +1,42 @@
+/* My bookings */
+.orders-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.orders-head h1{margin-bottom:6px}
+.orders-head p{color:var(--muted)}
+.orders-group{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:28px 0 14px}
+.orders-group .count{margin:0}
+.orders-list{display:grid;gap:14px}
+.order-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.order-card:hover{border-color:color-mix(in srgb,var(--text) 30%,var(--line))}
+.order-card.open{border-color:var(--accent);box-shadow:0 18px 40px #0003}
+.order-main{display:grid;grid-template-columns:72px 1fr auto;gap:18px;align-items:center;padding:16px}
+.order-poster{width:72px;height:106px;object-fit:cover;border-radius:8px}
+.order-info{min-width:0}
+.order-info h2{font-size:1.1rem;margin:6px 0}
+.order-info p{font-size:.88rem;color:var(--muted);margin:3px 0}
+.order-ref{font-size:.78rem!important}
+.order-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--raised);color:var(--text)}
+.tag-up{background:var(--accent);color:var(--accent-text)}
+.order-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.order-side strong{font-size:1.15rem;white-space:nowrap}
+.order-side .primary,.order-side .secondary{min-height:44px;padding:8px 18px;font-size:.9rem}
+.order-detail{display:grid;grid-template-columns:auto auto 1fr 1fr;gap:20px;align-items:start;padding:18px 16px 20px;border-top:1px dashed var(--line);animation:orderOpen .35s var(--ease-out,ease-out)}
+@keyframes orderOpen{from{opacity:0;transform:translateY(-6px)}}
+.order-qr-block{display:grid;justify-items:center;gap:8px;font-size:.75rem;color:var(--muted)}
+.order-food h3{font-size:.95rem;margin-bottom:8px}
+.order-food ul,.order-sum{list-style:none;margin:0;padding:0;font-size:.88rem}
+.order-food li,.order-sum>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.order-food p{font-size:.8rem;color:var(--muted);margin-top:8px}
+.order-total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px!important;font-size:1rem}
+.order-sum small{display:block;color:var(--muted);margin-top:8px}
+.orders-empty{text-align:center;padding:64px 16px;border:1px dashed var(--line);border-radius:16px}
+.orders-empty span{font-size:2.6rem;display:block;margin-bottom:10px}
+.orders-empty p{color:var(--muted);margin:8px 0 22px}
+@media(max-width:900px){.order-detail{grid-template-columns:1fr 1fr}.order-food,.order-sum{grid-column:1/-1}}
+@media(max-width:760px){
+  .order-main{grid-template-columns:60px 1fr;gap:12px}
+  .order-poster{width:60px;height:88px}
+  .order-side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .orders-head{flex-direction:column;align-items:flex-start}
+  header nav.open{flex-wrap:wrap}
+}
