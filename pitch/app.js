@@ -16,7 +16,7 @@
     benefits: ".cards3 article",
     risks: ".risks article, .note",
     plan: ".lead, .roadmap li",
-    qa: ".links, .refs, .disclaimer",
+    qa: ".links, .disclaimer",
   };
   const frags = sections.map((s) => {
     const list = [...s.querySelectorAll(FRAGS[s.id] || "_none")];
