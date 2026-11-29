@@ -14,6 +14,12 @@ University project for **Business Communication (IS 1290)**, Al Imam Mohammad Ib
 - **cinema/** is MOVIO, a bilingual (Arabic RTL / English LTR) cinema booking prototype with optional food & drinks pre-ordering. The journey is Movie → Showtime → Seats → Food & Drinks → Review & pay → Ticket + pickup code, followed by *My bookings*. Payment, showtimes and order status are simulated.
 - **pitch/** is the scrolling presentation website for the class presentation, with the live prototype embedded so the team can walk through it.
 
+## Presenting
+
+- **→ / Page Down / Space**: next point. Each point appears on its own; at the end of a section it moves to the next one.
+- **← / Page Up**: back one point.
+- **Live demo section**: each → runs one step of a scripted 12-step journey inside the real site: arrive, choose a cinema, pick a film, choose date and time, choose seats, add food, review, switch to Arabic, pay, show the ticket and pickup code, then My bookings. Click any step in the list to jump to it, or use **Restart journey**.
+
 ## Run locally
 
 ```bash

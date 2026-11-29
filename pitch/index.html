@@ -122,16 +122,11 @@
     <aside class="demo-steps">
       <p class="kicker">Live prototype · MOVIO</p>
       <h2>Walk through it with us</h2>
-      <p class="lead">This is the real prototype, running live. Click inside it, or jump to a chapter.</p>
-      <ol class="chapters" id="chapters">
-        <li><button data-go="#home" class="on"><b>01</b><span>Home & film discovery<small>Hero, Now Showing, cinema picker</small></span></button></li>
-        <li><button data-go="#cinemas"><b>02</b><span>Choose a cinema<small>Branch prices and pickup counter</small></span></button></li>
-        <li><button data-go="#food"><b>03</b><span>Food & Drinks menu<small>31 items · 7 categories · options</small></span></button></li>
-        <li><button data-go="#orders"><b>04</b><span>My bookings<small>Tickets, pickup codes, status</small></span></button></li>
-      </ol>
-      <p class="hint">Try a full booking: pick a film → cinema → seats → add food → pay (simulated) → see your ticket and pickup code.</p>
+      <p class="lead">One guest, one evening: from the home page to a paid ticket with food, then the booking history. Press <kbd>→</kbd> for each step.</p>
+      <div class="scn-meter"><span>Step <b id="scnNum">1</b> / <b id="scnTotal">12</b></span><i><em id="scnBar"></em></i></div>
+      <ol class="scenario" id="scenario"></ol>
       <div class="demo-actions">
-        <button class="btn ghost" id="reset">Reset demo</button>
+        <button class="btn ghost" id="reset">Restart journey</button>
         <a class="btn" href="../cinema/" target="_blank" rel="noopener">Open full screen ↗</a>
       </div>
     </aside>
@@ -139,7 +134,7 @@
       <div class="chrome"><i></i><i></i><i></i><span id="addr">movio-cinema / home</span>
         <div class="device" role="group" aria-label="Preview size"><button data-w="desktop" class="on">Desktop</button><button data-w="phone">Phone</button></div>
       </div>
-      <div class="viewport" id="viewport"><iframe id="site" title="MOVIO prototype — live" loading="lazy"></iframe></div>
+      <div class="viewport" id="viewport"><iframe id="site" title="MOVIO prototype — live"></iframe></div>
     </div>
   </div>
   <div class="wrap shots">
