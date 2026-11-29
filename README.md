@@ -176,6 +176,7 @@ Then open <http://localhost:8080/pitch/> (presentation) or <http://localhost:808
 
 | Name |
 |---|
+| Faisal Alanazi |
 | Faris Aljandal |
 | Abdullah Alaseri |
 | Abdullah Khalid Binmeshal |
