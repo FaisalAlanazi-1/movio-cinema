@@ -12,7 +12,7 @@
     evidence: ".stat, .method",
     gap: ".lane.now, .lane.next, .gaptable",
     solution: ".lead, #journey li, .roles article",
-    demo: ".shots figure, .scope",
+    demo: ".scope",
     benefits: ".cards3 article",
     risks: ".risks article, .note",
     plan: ".lead, .roadmap li",
@@ -54,7 +54,7 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
     if (scrollingByKey) return;
-    const y = scrollY + innerHeight * 0.35;
+    const y = scrollY + innerHeight * 0.5;
     let idx = 0;
     sections.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
     if (idx !== cur) markSection(idx);
@@ -81,7 +81,17 @@
   const next = async () => {
     presenting = true;
     const s = sections[cur];
-    if (s.id === "demo" && scn < STEPS.length - 1 && shown[cur] === 0) { await runTo(scn + 1); return; }
+    if (s.id === "demo") {
+      // the scenario comes first: every → is one journey step until the last one
+      if (busy) return;
+      if (scn < STEPS.length - 1) {
+        if (shown[cur]) setShown(cur, 0);
+        const g = document.querySelector(".demo-grid").getBoundingClientRect();
+        if (g.top < 40 || g.top > 140) document.querySelector(".demo-grid").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        await runTo(scn + 1);
+        return;
+      }
+    }
     if (shown[cur] < frags[cur].length) { setShown(cur, shown[cur] + 1); bringIntoView(frags[cur][shown[cur] - 1]); return; }
     if (cur < sections.length - 1) goSection(cur + 1, false);
   };
@@ -89,6 +99,7 @@
     presenting = true;
     const s = sections[cur];
     if (shown[cur] > 0) { setShown(cur, shown[cur] - 1); if (shown[cur] > 0) bringIntoView(frags[cur][shown[cur] - 1]); else if (s.id === "demo") document.querySelector(".demo-grid").scrollIntoView({ behavior: "smooth" }); return; }
+    if (s.id === "demo" && busy) return;
     if (s.id === "demo" && scn > 0) { await runTo(scn - 1); return; }
     if (cur > 0) goSection(cur - 1, true);
   };
@@ -105,7 +116,7 @@
   };
   addEventListener("keydown", onKey);
   // nav links jump to a section with everything shown
-  navLinks.forEach((a) => a.addEventListener("click", () => { const i = sections.findIndex((s) => "#" + s.id === a.getAttribute("href")); if (i >= 0) { showAll(i); if (sections[i].id === "demo") demoEnter(false); } }));
+  navLinks.forEach((a) => a.addEventListener("click", () => { const i = sections.findIndex((s) => "#" + s.id === a.getAttribute("href")); if (i >= 0) { presenting = true; markSection(i); scrollingByKey = true; setTimeout(() => (scrollingByKey = false), 1200); if (sections[i].id === "demo") { setShown(i, 0); demoEnter(false); } else showAll(i); } }));
 
   /* ---------- 3. live demo: scripted journey ---------- */
   const frame = document.getElementById("site");
