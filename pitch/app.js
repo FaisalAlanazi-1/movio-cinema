@@ -118,6 +118,17 @@
   // nav links jump to a section with everything shown
   navLinks.forEach((a) => a.addEventListener("click", () => { const i = sections.findIndex((s) => "#" + s.id === a.getAttribute("href")); if (i >= 0) { presenting = true; markSection(i); scrollingByKey = true; setTimeout(() => (scrollingByKey = false), 1200); if (sections[i].id === "demo") { setShown(i, 0); demoEnter(false); } else showAll(i); } }));
 
+  /* theme */
+  const themeBtn = document.getElementById("theme");
+  const applyTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "☀" : "☾";
+    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    try { localStorage.setItem("pitch-theme", t); localStorage.setItem("movio-theme", t); } catch {}
+    try { const b = frame.contentDocument.querySelector("[data-action=theme]"); if (b && frame.contentDocument.documentElement.dataset.theme !== t) b.click(); } catch {}
+  };
+  themeBtn.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
   /* ---------- 3. live demo: scripted journey ---------- */
   const frame = document.getElementById("site");
   const addr = document.getElementById("addr");
@@ -172,7 +183,7 @@
     addr.textContent = "movio-cinema / " + (STEPS[scn]?.a || "home");
   };
   const fresh = () => new Promise((resolve) => {
-    try { sessionStorage.removeItem("movio-booking-v1"); localStorage.removeItem("movio-orders"); localStorage.setItem("movio-language", "en"); localStorage.setItem("movio-theme", "dark"); } catch {}
+    try { sessionStorage.removeItem("movio-booking-v1"); localStorage.removeItem("movio-orders"); localStorage.setItem("movio-language", "en"); localStorage.setItem("movio-theme", document.documentElement.dataset.theme || "dark"); } catch {}
     ready = resolve;
     frame.src = "../cinema/?demo=" + Date.now() + "#home";
   });
@@ -228,4 +239,5 @@
     mode = b.dataset.w; vp.classList.toggle("phone", mode === "phone"); fit();
   }));
   addEventListener("resize", fit); fit();
+  applyTheme(document.documentElement.dataset.theme || "dark");
 })();

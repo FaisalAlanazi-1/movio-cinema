@@ -1,0 +1,66 @@
+/* ---------- hero visual (no film image) ---------- */
+.hero-art{background:radial-gradient(120% 90% at 70% 40%,#2a1d00 0%,var(--bg) 62%);display:grid;place-items:center;overflow:hidden}
+.hero-art:after{display:none}
+.ha-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f5b30133,transparent 65%);filter:blur(20px);animation:haGlow 8s ease-in-out infinite alternate}
+@keyframes haGlow{to{transform:translate(6%,-4%) scale(1.08)}}
+.ha-stack{position:relative;width:min(520px,82%);aspect-ratio:1/1.02}
+.ha-card{position:absolute;border-radius:20px;padding:22px 24px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);box-shadow:0 30px 70px #0008;backdrop-filter:blur(10px)}
+.ha-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.ha-row b{font-weight:800;letter-spacing:-.02em}
+.ha-row span{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.ok{background:#3ecf8e22;color:#3ecf8e}.warn{background:#ff6b5b22;color:#ff7d6e}
+.ha-label{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.ha-meta{margin:12px 0 0;color:var(--muted);font-size:.82rem}
+.ha-ticket{top:2%;left:0;width:78%;transform:rotate(-4deg);animation:haFloat 7s ease-in-out infinite alternate}
+.ha-seats{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.ha-seats i{height:22px;border-radius:6px 6px 3px 3px;background:var(--soft2)}
+.ha-seats i.on{background:var(--accent)}.ha-seats i.r{background:repeating-linear-gradient(45deg,var(--soft2),var(--soft2) 3px,transparent 3px,transparent 6px)}
+.ha-queue{bottom:4%;right:0;width:74%;transform:rotate(3deg);animation:haFloat 8s ease-in-out -2s infinite alternate}
+.ha-people{display:flex;gap:6px;align-items:flex-end;height:46px}
+.ha-people i{flex:1;border-radius:10px 10px 4px 4px;background:var(--soft2);height:70%}
+.ha-people i:nth-child(odd){height:90%}.ha-people i:nth-child(3n){height:60%}
+.ha-people i:first-child{background:#ff6b5b66}
+.ha-food{position:absolute;right:4%;top:22%;width:44%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 30px 70px #0009;transform:rotate(6deg);animation:haFloat 9s ease-in-out -4s infinite alternate}
+@keyframes haFloat{to{translate:0 -12px}}
+@media(max-width:760px){.hero-art{height:360px}.ha-stack{width:86%}.ha-card{padding:14px 16px}.ha-seats i{height:14px}}
+@media(prefers-reduced-motion:reduce){.ha-glow,.ha-ticket,.ha-queue,.ha-food{animation:none}}
+
+/* ---------- theme toggle ---------- */
+.theme{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:1rem;flex:0 0 auto}
+.theme:hover{background:var(--soft)}
+.theme:focus-visible{outline:3px solid var(--accent)}
+:root{--soft:#ffffff0d;--soft2:#ffffff1a}
+
+/* ---------- light mode ---------- */
+:root[data-theme=light]{--bg:#f6f5f1;--bg2:#efede7;--panel:#ffffff;--line:#e2ded5;--text:#15151a;--muted:#6a665e;--soft:#0000000a;--soft2:#00000014;color-scheme:light}
+[data-theme=light] .bar{background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom-color:#00000012}
+[data-theme=light] .logo img{filter:none}
+[data-theme=light] .bar nav a.on{background:#0000000f}
+[data-theme=light] section{border-top-color:#0000000d}
+[data-theme=light] .lead,[data-theme=light] .stat p,[data-theme=light] .roles p,[data-theme=light] .cards3 p,[data-theme=light] .risks p,[data-theme=light] .roadmap p,[data-theme=light] .scope ul{color:#3a3832}
+[data-theme=light] .risks .ctl{color:var(--text)}
+[data-theme=light] .stat b,[data-theme=light] .kicker,[data-theme=light] .gaptable td:last-child,[data-theme=light] .chapters b{color:#a66d00}
+[data-theme=light] h1 span,[data-theme=light] h2 span{color:#d99a00}
+[data-theme=light] .chips span,[data-theme=light] .lane li,[data-theme=light] kbd{background:#0000000a}
+[data-theme=light] .lane li:before,[data-theme=light] .journey b,[data-theme=light] .scenario b{background:#00000012}
+[data-theme=light] .journey li.hl b,[data-theme=light] .scenario li.on b{background:var(--accent);color:#111}
+[data-theme=light] .scenario li.done b{background:#3ecf8e33;color:#17824f}
+[data-theme=light] .lane.next{background:linear-gradient(160deg,#f5b30124,var(--panel) 55%)}
+[data-theme=light] .scenario li.on button{background:linear-gradient(160deg,#f5b30126,var(--panel))}
+[data-theme=light] .scenario button:hover{background:#0000000a}
+[data-theme=light] .stat,[data-theme=light] .roles article,[data-theme=light] .cards3 article,[data-theme=light] .risks article,[data-theme=light] .scope>div,[data-theme=light] .lane,[data-theme=light] .method,[data-theme=light] .gaptable,[data-theme=light] .refs{box-shadow:0 1px 2px #0000000d,0 8px 24px #00000008}
+[data-theme=light] .roadmap b{background:var(--bg)}
+[data-theme=light] .browser{border-color:#00000018;background:#e9e7e1;box-shadow:0 30px 80px #0000002e}
+[data-theme=light] .chrome{background:#eceae4;border-bottom-color:#00000012}
+[data-theme=light] .chrome span,[data-theme=light] .device{background:#0000000a}
+[data-theme=light] .device button.on{background:#fff;color:var(--text)}
+[data-theme=light] .viewport,[data-theme=light] .viewport.phone{background:#dcd9d2}
+[data-theme=light] .lv.hi{color:#c0392b}[data-theme=light] .lv.md{color:#9a6a00}[data-theme=light] .lv.lo{color:#17824f}
+[data-theme=light] .hero-art{background:radial-gradient(120% 90% at 70% 40%,#ffe7a8 0%,var(--bg) 62%)}
+[data-theme=light] .ha-card{box-shadow:0 24px 60px #0000001f}
+[data-theme=light] .ha-food{box-shadow:0 24px 60px #00000033}
+[data-theme=light] .ok{color:#17824f}[data-theme=light] .warn{color:#c0392b}
+[data-theme=light] .keys{color:#00000055}
+[data-theme=light] .btn.ghost{border-color:var(--line);color:var(--text)}
+html{transition:background-color .3s}body{transition:background-color .3s,color .3s}
+.hero-art img.ha-food{inset:auto;right:4%;top:22%;width:44%;height:auto;object-position:center;transform:rotate(6deg);animation:haFloat 9s ease-in-out -4s infinite alternate}

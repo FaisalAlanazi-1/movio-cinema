@@ -9,7 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="../cinema/assets/movio-icon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="theme.css?v=7">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pitch-theme")||"dark"}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -26,6 +27,7 @@
     <a href="#risks">Risks</a>
     <a href="#plan">Recommendations</a>
   </nav>
+  <button class="theme" id="theme" aria-label="Switch to light mode">☀</button>
   <span class="counter" aria-live="polite"><b id="secNum">01</b>/09</span>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
@@ -45,7 +47,21 @@
     <a class="scroll" href="#evidence">Scroll ↓</a>
   </div>
   <div class="hero-art reveal" aria-hidden="true">
-    <img src="../cinema/assets/opt/hunger-alt.webp" alt="">
+    <div class="ha-glow"></div>
+    <div class="ha-stack">
+      <div class="ha-card ha-ticket">
+        <div class="ha-row"><b>MOVIO</b><span class="ok">✓ Booked online</span></div>
+        <p class="ha-label">Tonight · 21:00 · Hall 4</p>
+        <div class="ha-seats"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="r"></i><i></i><i></i><i></i><i></i></div>
+        <p class="ha-meta">Seats D4, D5 · 2 tickets</p>
+      </div>
+      <div class="ha-card ha-queue">
+        <div class="ha-row"><b>Food counter</b><span class="warn">⏱ 40+ min</span></div>
+        <div class="ha-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ha-meta">Order · decide · pay · wait</p>
+      </div>
+      <img class="ha-food" src="../cinema/assets/opt/food-1447980.webp" alt="">
+    </div>
   </div>
 </section>
 
@@ -137,11 +153,6 @@
       <div class="viewport" id="viewport"><iframe id="site" title="MOVIO prototype — live"></iframe></div>
     </div>
   </div>
-  <div class="wrap shots">
-    <figure class="reveal"><img src="img/fig-food.jpg" alt="Food & Drinks step with cart and running total" loading="lazy"><figcaption>Food step: cart, options and one total</figcaption></figure>
-    <figure class="reveal"><img src="img/fig-ticket.jpg" alt="Confirmation with ticket and food pickup code" loading="lazy"><figcaption>Ticket + separate pickup code and status</figcaption></figure>
-    <figure class="reveal"><img src="img/my-bookings-desktop-en.jpg" alt="My bookings history" loading="lazy"><figcaption>My bookings: history on the device</figcaption></figure>
-  </div>
   <div class="wrap scope reveal">
     <div><h3>Demonstrated</h3><ul><li>12 real films, Arabic RTL + English LTR, dark & light</li><li>Seats, food options, skip, back/edit without losing choices</li><li>Ticket and pickup QR codes, Preparing → Ready</li><li>Food-first ordering and booking history</li></ul></div>
     <div><h3>Simulated / not built</h3><ul><li>Payment (no money charged), showtimes, seat availability</li><li>Menu prices from muvi’s delivery listing [6]</li><li>Kitchen status (manual button), staff dashboard, reports</li><li>No customer accounts: history is per device</li></ul></div>
@@ -221,6 +232,6 @@
 </main>
 
 <div class="keys" aria-hidden="true">← → or Page Up / Down to move between sections</div>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>
