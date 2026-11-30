@@ -41,6 +41,7 @@ Business Communication (IS 1290) · Al Imam Mohammad Ibn Saud Islamic University
 | 🎬 **Cinema prototype** | https://faisalalanazi-1.github.io/movio-cinema/cinema/ |
 | 📄 **Final report (PDF)** | [report/muvi_Food_PreOrdering_Report.pdf](report/muvi_Food_PreOrdering_Report.pdf) |
 | 📝 **Final report (Word)** | [report/muvi_Food_PreOrdering_Report.docx](report/muvi_Food_PreOrdering_Report.docx) |
+| 📊 **Slides (PowerPoint)** | [presentation/MOVIO_Presentation.pptx](presentation/MOVIO_Presentation.pptx) · [PDF](presentation/MOVIO_Presentation.pdf) |
 
 ---
 
@@ -157,6 +158,7 @@ movio-cinema/
 │   ├── app.js            # presenter mode + scripted live demo
 │   ├── style.css · theme.css
 │   └── img/
+├── presentation/         # PowerPoint version of the presentation (.pptx + .pdf)
 └── report/               # final report (.docx + .pdf)
 ```
 
